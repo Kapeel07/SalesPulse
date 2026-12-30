@@ -1,12 +1,5 @@
-import pandas as pd
 import streamlit as st
-import plotly.express as px
 from salespulse.theme import CSS, BRAND, heading
-from salespulse.welcome import WELCOME_CSS, WELCOME
-from salespulse.sample import sample_file
-from html import escape
-from salespulse.core import read_dataset, quality_report, clean, excel_sheets, dataset_state_key, export_dataset
-from salespulse.analytics import answer_question, discover_insights, recommend_chart, business_metrics, compare_datasets, simulate_change
 
 from salespulse.studio import STUDIO_CSS, STUDIO
 
@@ -21,6 +14,10 @@ if not files:
     with landing.container():
         st.markdown(STUDIO, unsafe_allow_html=True)
 if files:
+    import pandas as pd
+    import plotly.express as px
+    from salespulse.core import read_dataset, quality_report, clean, excel_sheets, dataset_state_key, export_dataset
+    from salespulse.analytics import answer_question, discover_insights, recommend_chart, business_metrics, compare_datasets, simulate_change
     selected_file = st.selectbox("Active dataset", files, format_func=lambda f: f.name)
     nav_labels=["Overview","My datasets","Data quality","Clean data","Explore & visualize","Business intelligence","Ask your data","Compare datasets","Scenario planning","Export & reports"]
     nav_to_page=dict(zip(nav_labels,["Overview","My datasets","Data quality","Clean","Explore","Business","Ask","Compare","Scenario","Export"]))
@@ -222,6 +219,7 @@ if files:
 
 else:
     st.info("Upload a CSV or Excel file above to begin. You can add multiple datasets and switch between them from the sidebar.")
+
 
 
 

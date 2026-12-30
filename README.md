@@ -1,4 +1,5 @@
 # SalesPulse
+https://pulsesales.streamlit.app/
 
 **A local-first analytics workspace for turning CSV and Excel files into clear, reviewable findings.**
 
